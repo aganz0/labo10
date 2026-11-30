@@ -1,12 +1,17 @@
 version: 2.1
 jobs:
-  build:
+  unit-tests:
     docker:
-      - image: cimg/base:stable
+      - image: cimg/android:2024.01
     steps:
       - checkout
-      - run: echo "Pipeline CircleCI OK"
+      - run:
+          name: Autoriser gradlew
+          command: chmod +x ./gradlew
+      - run:
+          name: Lancer les tests unitaires
+          command: ./gradlew testDebugUnitTest
 workflows:
   build-and-test:
     jobs:
-      - build
+      - unit-tests
